@@ -5,6 +5,20 @@ description: Build, install, and verify third-party standalone VST2 plugins on a
 
 # Standalone MPC plugin testing
 
+## Connection preflight
+
+Start with a powered-on MPC, the test workstation, and the saved test project on a mounted drive. Keep external outputs disarmed until the test needs them. Pick the connections that match the test.
+
+| Connection | Needed for | Verify before starting |
+| --- | --- | --- |
+| **SSH over the LAN** | Network installs, native project loading, logs, process checks, or an on-device test helper | Confirm the current address and verified OpenSSH host key. Check that a read-only command succeeds noninteractively. For project loads, run the [SSH loader](scripts/load_project.py) with `--check` to confirm the path and launcher without restarting. |
+| **MPC Remote Screen Viewer** | Screenshots, touch or mouse interaction, and testing the native Browser | Connect on the same network and verify the live screen updates. For remote interaction, enable **Allow Remote Control** on the MPC and **Control** in the viewer, then verify a harmless tap. If a script uses fixed pixel coordinates, set the viewport size and scale the script expects. [Akai Remote Screen setup](https://support.akaipro.com/en/support/solutions/articles/69000885284-mpc-3-10-1-enhancements-frequently-asked-questions) |
+| **A MIDI transport route, if needed** | Unattended Play/Stop, MIDI injection, or controller input | Use a data-capable USB connection, DIN interface, or a verified on-device ALSA route. Confirm that the sender and MPC see the intended port. For MIDI Machine Control, check **Receive MMC** in MIDI/Sync, then verify Play and Stop on the test project before relying on them. Resolve ALSA ports by name after a reconnect. [Akai transport reference](https://support.akaipro.com/en/support/solutions/articles/69000868287/) |
+
+SSH can open a saved project with an app restart. Use the viewer or a person at the unit for visual checks. Arrange a physical check for touch, Q-Links, or pads when their hardware behavior is under test. If sound is part of the evidence, verify viewer audio on the target or connect the MPC to a separate capture input and check levels before recording.
+
+## Test workflow
+
 1. Record the hardware model, firmware, SDK revision, plugin UID and build version. Preserve the UID during compatible upgrades so existing projects can resolve the plugin.
 2. Cross-build and validate the real ARM package. Run host tests for DSP and graph state, then test the same binary on the device. A simulator does not confirm skin rendering, touchscreen hit targets or hardware controls.
 3. Install the full SDK package under `VST2 Plugins` on a drive whose discovery has already worked. On one Gen 1 Key 37 running 3.10.1.12, the SD card worked and a full reboot was needed to discover the new package. Verify the files on disk and the version loaded by the host separately.
