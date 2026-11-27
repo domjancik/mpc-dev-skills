@@ -14,9 +14,15 @@ description: Build, install, and verify third-party standalone VST2 plugins on a
 ## Native editor checks
 
 - The SDK skin binds to fixed parameter indices. For dynamic content, keep stable touch slots and update bound state and parameter display strings. Verify empty slots, selection refresh, and insertion in the actual host.
+- SDK `set()` invokes `parameterChanged` for internal updates. Distinguish worker-driven selection from host input before using that callback to end a controller mode. Test the cursor after it moves to a different block.
 - Time-critical audio callbacks should publish compact data and leave graph changes, file I/O and networking to a worker. Test changes while stopped and playing as applicable.
 - Check Q-Link mapping on the device in the intended bank. An accepted Q-Links.json file establishes the mapping declaration.
 - Instruments receive track MIDI. Effects receive no MIDI, and the documented MPC host discards plugin MIDI output. Test physical pad LED feedback independently.
+
+## External controller checks
+
+- A temporary listener is a useful hardware probe. For routine use, launch the bridge from the plug-in and verify it starts again with the saved project after an app restart. Use a read-only ALSA subscription to confirm actual note numbers, channel, and release order before debugging editor behavior.
+- For the M-VAVE SMC-PAD Pocket, BLE MIDI carries notes and a separate GATT service carries RGB. On the tested Key 37, a single volatile RGB write and its restoration both passed readback. Confirm the active bank and preserve existing color bytes before exercising a full palette. [Pocket Bluetooth protocol](https://github.com/SageSchiller/thump#how-the-pad-lights-work)
 
 ## Repeatable project workflows
 
