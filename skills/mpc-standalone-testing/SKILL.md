@@ -22,6 +22,8 @@ description: Build, install, and verify third-party standalone VST2 plugins on a
 
 Separate fixture preparation from the feature under test. For UI tests, use known project copies and a local script that waits for recognized viewer states, verifies the requested filename, stops on unfamiliar prompts, and records timings. Preserve the native Save or Load path when that path is the feature under test.
 
+To open a saved fixture without remote screen control, use the [SSH project loader](scripts/load_project.py). On the tested Gen 1 Key 37, the stock launcher's `--project` option opens an absolute XPJ path. Run the loader with `--check` first. Use `--restart` when the current project is saved and an app restart is authorized. The script verifies the reported project path and removes its temporary runtime override. Verify the expected plug-in is loaded and record which physical or visual checks remain.
+
 The Gen 1 test XPJ examined was a gzip stream with an ACVS header and a JSON body. Treat container and plugin state formats as versioned. Before using offline fixture edits, verify the exact format, touch only the intended state, preserve companion assets, and prove the copy opens on hardware.
 
 Use the [SDK documentation](https://github.com/inmusic-software/mpc-plugin-builder-sdk) as the source for the host contract and package checks.
