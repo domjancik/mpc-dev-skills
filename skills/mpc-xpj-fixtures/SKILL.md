@@ -14,4 +14,6 @@ For a Gen 1 Key 37 saved on firmware 3.10.1.12, the tested XPJ decompressed as a
 
 The inMusic SDK framework documents its own state chunk layout. Other plugins can use different formats. Keep native Save, Load, and round-trip checks when the project lifecycle itself is under test.
 
+See [the tested XPJ and VST bank layout](references/key37-xpj-layout.md) for the exact header, encoding, lengths, and preservation checks.
+
 [inMusic Open SDK](https://github.com/inmusic-software/mpc-plugin-builder-sdk)
